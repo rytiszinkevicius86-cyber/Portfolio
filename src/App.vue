@@ -41,6 +41,10 @@ const visibleProjects = computed(() =>
 function closeMenu() {
   menuOpen.value = false
 }
+
+function toggleMenu() {
+  menuOpen.value = !menuOpen.value
+}
 </script>
 
 <template>
@@ -53,12 +57,13 @@ function closeMenu() {
         class="menu-toggle"
         type="button"
         :aria-expanded="menuOpen"
-        aria-label="Atidaryti arba uždaryti meniu"
-        @click="menuOpen = !menuOpen"
+        aria-controls="primary-navigation"
+        :aria-label="menuOpen ? 'Uždaryti meniu' : 'Atidaryti meniu'"
+        @click="toggleMenu"
       >
         <span></span><span></span>
       </button>
-      <nav class="site-nav" :class="{ 'is-open': menuOpen }" aria-label="Pagrindinė navigacija">
+      <nav id="primary-navigation" class="site-nav" :class="{ 'is-open': menuOpen }" aria-label="Pagrindinė navigacija">
         <a href="#apie" @click="closeMenu">Apie mane</a>
         <a href="#darbai" @click="closeMenu">Darbai</a>
         <a href="#cv" @click="closeMenu">CV</a>
@@ -88,7 +93,7 @@ function closeMenu() {
           <div class="art-orbit orbit-one"></div>
           <div class="art-orbit orbit-two"></div>
           <div class="art-sticker">KURIU<br />SU TIKSLU <span>✳</span></div>
-          <div class="art-caption"><span>01 / 03</span><span>SMALSUMAS · KŪRYBA · TECHNOLOGIJOS</span></div>
+          <div class="art-caption"><span>01 / 03</span><span>MINIMALUMAS · KŪRYBA · TECHNOLOGIJOS</span></div>
         </div>
       </section>
 
